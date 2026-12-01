@@ -1,11 +1,12 @@
 # Notas & Vestibulares
 
-Painel local para comparar notas de vestibulares e analisar os resultados
-oficiais do **PISM/UFJF**, do **PASES/UFV** e do **Seriado UFMG** no ciclo
-2025–2027.
+Painel para comparar notas de vestibulares e analisar os resultados oficiais do
+**PISM/UFJF**, do **PASES/UFV** e do **Seriado UFMG** no ciclo 2025–2027.
 
-O app roda só na sua máquina (`http://localhost:3000`). Não há login, banco de
-dados, analytics, serviços externos nem deploy.
+O app roda localmente (`http://localhost:3000`) e também publicado no GitHub
+Pages: <https://kingbob32.github.io/NotasVestibulares/>. Não há login, banco de
+dados, analytics nem serviços externos — tudo é estático e as notas digitadas
+ficam no `localStorage` do navegador.
 
 ## O que tem no app
 
@@ -113,12 +114,32 @@ npm run dev
 
 Abra <http://localhost:3000>.
 
-Para gerar a versão de produção:
+Para gerar a versão de produção (site estático em `out/`):
 
 ```bash
 npm run build
-npm start
+npm run preview
 ```
+
+O `npm run build` exporta o site para `out/`. O `npm run preview` serve essa
+pasta em <http://localhost:4173>.
+
+## Publicação no GitHub Pages
+
+O deploy é automático: todo push na branch `main` dispara o workflow
+`.github/workflows/deploy.yml`, que builda o projeto e publica o conteúdo de
+`out/` no GitHub Pages.
+
+O build do Pages usa `NEXT_PUBLIC_BASE_PATH=/NotasVestibulares` para que os
+arquivos apontem para `https://kingbob32.github.io/NotasVestibulares/`. Sem essa
+variável (como no `npm run dev`), o app continua na raiz `/`.
+
+Se o site ficar em outro endereço, ajuste a variável no workflow e o `basePath`
+em `next.config.mjs`.
+
+Pré-requisito: em **Settings → Pages**, a origem (*Source*) precisa estar em
+**GitHub Actions**. O repositório também precisa ser público (contas gratuitas
+não publicam Pages a partir de repositórios privados).
 
 ## Base oficial do PISM/UFJF
 
