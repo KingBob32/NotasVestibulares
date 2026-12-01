@@ -137,9 +137,9 @@ variável (como no `npm run dev`), o app continua na raiz `/`.
 Se o site ficar em outro endereço, ajuste a variável no workflow e o `basePath`
 em `next.config.mjs`.
 
-Pré-requisito: em **Settings → Pages**, a origem (*Source*) precisa estar em
-**GitHub Actions**. O repositório também precisa ser público (contas gratuitas
-não publicam Pages a partir de repositórios privados).
+Configuração já aplicada neste repositório: **Settings → Pages → Source =
+GitHub Actions**, com o repositório público (contas gratuitas não publicam Pages
+a partir de repositórios privados — se ele voltar a ser privado, o deploy para).
 
 ## Base oficial do PISM/UFJF
 
