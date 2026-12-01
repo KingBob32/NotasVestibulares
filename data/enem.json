@@ -1,0 +1,8 @@
+{
+  "exam": "enem",
+  "meta": {
+    "empty": true,
+    "note": "Você ainda não tem uma base de dados do ENEM. A calculadora continua disponível; os gráficos aparecem quando houver registros."
+  },
+  "records": []
+}
